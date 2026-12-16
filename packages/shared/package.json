@@ -1,0 +1,11 @@
+{
+  "name": "@bhan-mindmatrix/shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript contracts, types, and constants for BHAN MINDMATRIX",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {}
+}

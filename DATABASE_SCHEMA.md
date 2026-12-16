@@ -1,0 +1,1 @@
+docs/DATABASE_SCHEMA.md

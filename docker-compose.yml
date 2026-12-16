@@ -1,0 +1,38 @@
+# ==============================================================================
+# BHAN MINDMATRIX — Local Development Docker Compose Specification
+# Official Tagline: Explore. Think. Discover. Grow.
+# ==============================================================================
+# This configuration provides a dedicated, persistent MongoDB 7.0 database engine
+# mapped to localhost:27017 for local development and live testing.
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: bhan-mongodb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=bhan_mindmatrix
+    volumes:
+      - bhan_mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --eval \"db.adminCommand('ping')\" --quiet || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - bhan_dev_network
+
+volumes:
+  bhan_mongodb_data:
+    name: bhan_mindmatrix_mongodb_data
+
+networks:
+  bhan_dev_network:
+    name: bhan_mindmatrix_network
+    driver: bridge

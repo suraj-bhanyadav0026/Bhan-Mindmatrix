@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #080c16;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Surface Utility */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ═══ Student Experience Theme (Bright & Playful) ═══ */
+.student-bg {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #faf5ff 100%);
+  min-height: 100vh;
+}
+
+.student-card {
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.student-card:hover {
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+  transform: translateY(-2px);
+}
+
+/* World-specific gradient backgrounds */
+.world-math { background: linear-gradient(135deg, #ecfeff, #cffafe); }
+.world-science { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+.world-code { background: linear-gradient(135deg, #f5f3ff, #ede9fe); }
+.world-bio { background: linear-gradient(135deg, #f7fee7, #ecfccb); }
+.world-discovery { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+.world-creative { background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+
+/* XP bar animation */
+@keyframes xp-fill {
+  from { width: 0; }
+  to { width: var(--xp-progress); }
+}
+
+.xp-bar-fill {
+  animation: xp-fill 1s ease-out forwards;
+}
+
+/* Streak fire pulse */
+@keyframes streak-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.streak-fire {
+  animation: streak-pulse 2s ease-in-out infinite;
+}
+
+/* Achievement unlock glow */
+@keyframes achievement-glow {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.achievement-unlocked {
+  animation: achievement-glow 2s ease-in-out;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .xp-bar-fill,
+  .streak-fire,
+  .achievement-unlocked,
+  .student-card:hover {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile bottom nav */
+@media (max-width: 768px) {
+  .student-sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    flex-direction: row;
+    border-top: 1px solid #e2e8f0;
+    background: white;
+    padding: 0.5rem;
+  }
+}

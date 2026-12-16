@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="codeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="#0f172a" stroke="#8b5cf6" stroke-width="2"/>
+  <!-- Algorithmic Terminal Brackets -->
+  <path d="M 65 60 L 35 100 L 65 140" fill="none" stroke="url(#codeGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 135 60 L 165 100 L 135 140" fill="none" stroke="url(#codeGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="115" y1="55" x2="85" y2="145" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+  <!-- Binary Matrix Particles -->
+  <circle cx="100" cy="35" r="4" fill="#a78bfa"/>
+  <circle cx="100" cy="165" r="4" fill="#8b5cf6"/>
+</svg>

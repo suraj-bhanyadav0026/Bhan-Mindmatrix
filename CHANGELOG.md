@@ -1,0 +1,210 @@
+# CHANGELOG: BHAN MINDMATRIX
+
+All notable changes, milestones, and architectural updates for this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to Semantic Versioning.
+
+---
+
+## [0.1.0] - 2026-11-20
+
+### Added
+- **Phase 0 Completion:** Inspected workspace environment and confirmed clean status.
+- **Architectural Blueprints:** Formulated comprehensive 20-point initial assessment and systems architecture blueprint in `phase_0_master_assessment_and_architecture.md`.
+- **Phase 1 Specifications:**
+  - Initialized `README.md`, `PROJECT_PROGRESS.md`, and `CHANGELOG.md`.
+  - Prepared 11 technical specifications in `docs/` cross-linked to workspace root.
+- **Phase 2 Design System & Wireframes:**
+  - Established `design-system/tokens.css` with CSS custom variables for neural cyber-glass theme, colors, typography, and glassmorphism.
+  - Formulated `design-system/tailwind.config.js` with responsive breakpoints, shadow glows, and animations.
+  - Authored vector SVG brand assets: `logo.svg`, `favicon.svg`, `wordmark.svg`.
+  - Authored vector SVG subject world emblems: `math.svg`, `science.svg`, `code.svg`, `bio.svg`, `discovery.svg`, `creative.svg`.
+  - Completed `design-system/wireframes/WIREFRAMES.md` providing ASCII/component architecture for all 7 primary application surfaces.
+- **Phase 3 High-Fidelity Prototype:**
+  - Re-anchored all branding exclusively to **BHAN MINDMATRIX** (*"Explore. Think. Discover. Grow."*).
+  - Built interactive, responsive HTML5/CSS/JavaScript single-page application prototype in `prototype/`:
+    - Public Landing Page with 6 World cards and 4-dimension decoupling explainer.
+    - Bright, welcoming, colorful Student Command Deck with XP progression, 5-day streak, and daily quests.
+    - Fully playable *Pattern Detective* mini-game featuring live timer, 3-level progressive hints, real-time immutable attempt telemetry logging, and XP feedback modal.
+    - Dynamic HTML5 Canvas 2D Cognitive Skill Fingerprint Radar (8 cognitive dimensions).
+    - Modern SaaS Parent Progress Dashboard with voluntary interest split vs. performance accuracy.
+    - Teacher Classroom Console with topic mastery heatmap and diagnostic misconception alerts.
+    - Scientific Researcher Analytics Hub with response-time latency distribution curve and real-time CSV data exporter.
+    - Clean Administrator Console with RBAC user directory and COPPA consent audit indicators.
+  - Enforced strict demo watermark: `[DEMONSTRATION PROTOTYPE — SYNTHETIC DATA ONLY — NOT A CLINICAL DIAGNOSIS]`.
+- **Phase 4 Project Foundation & Full-Stack Setup:**
+  - Initialized modular workspace monorepo with `package.json` workspaces (`apps/*`, `packages/*`).
+  - Implemented `@bhan-mindmatrix/shared` contract library with types for 5 roles, sessions, attempts, telemetry, and 30 mini-games across 6 worlds.
+  - Implemented `@bhan-mindmatrix/server` Express backend with Mongoose ODM, connection pooling, and resilient offline/mock mode.
+  - Implemented Mongoose models for `User`, `StudentProfile`, `ConsentRecord`, `GameSession`, `Attempt`, `AdaptiveDecision`, and `Question`.
+  - Implemented compound unique indexes on Attempt model ensuring attempt immutability and preventing duplicate attempt logging.
+  - Implemented `AdaptiveService` executing rule-based escalation (ADAPT-01) and de-escalation (ADAPT-02) with audit justifications.
+  - Implemented JWT authentication and RBAC middleware guarding routes for `student`, `parent`, `teacher`, `researcher`, and `admin`.
+  - Implemented `@bhan-mindmatrix/web` Next.js 14 / React 18 frontend foundation with Tailwind CSS and reusable UI components (`Button`, `Card`, `Input`, `Badge`, `Modal`, `HUD`, `RadarChart`).
+  - Automated integration test suite (`tests/test_phase_4_foundation.py`) passing 100% with 7 checks.
+- **Phase 5 Authentication and Role-Based Access:**
+  - Implemented registration and login workflows for all 5 roles (Student, Parent, Teacher, Researcher, Admin).
+  - Implemented secure password hashing via `bcryptjs` with salt rounds $\ge 12$.
+  - Implemented `TokenManager` with refresh-token rotation and automatic reuse-detection that revokes the entire compromised token family.
+  - Implemented scoped backend authorization middleware: `requireParentOfChild` (restricting parent access to verified linked children) and `requireTeacherOfClass` (restricting teacher access to assigned classes).
+  - Implemented researcher PII sanitization ensuring scientific cohort exports contain zero student personal identifiers.
+  - Implemented child privacy consent architecture aligning with Indian DPDP Act 2023 (Section 9) and US COPPA.
+  - Implemented child-friendly student onboarding page (`apps/web/src/app/onboarding/page.tsx`) with avatar customization and educational world interest selection.
+  - Added `AuditLog` collection recording authentication events, token alerts, and administrative actions.
+  - Added rate limiting abuse protection on public authentication and password reset routes.
+  - Formulated `docs/CHILD_PRIVACY_AND_COMPLIANCE.md` detailing statutory privacy alignment.
+  - Resolved Phase 5 test count and verification checkpoint: expanded to 15 security checks and 9 integration simulation tests (32 checks across phase 5 suites, 41 tests total across phases 3-5).
+- **Phase 6 Student Experience & Interactive Worlds Hub:**
+  - Implemented Next.js App Router root layout (`apps/web/src/app/layout.tsx`) and redirect page (`apps/web/src/app/page.tsx`).
+  - Implemented `AuthContext` (`apps/web/src/contexts/AuthContext.tsx`) with session management, role verification, and child-protection consent routing.
+  - Implemented `StudentLayout` (`apps/web/src/app/student/layout.tsx`) with child privacy barriers for `pending_consent` and `suspended` accounts.
+  - Implemented 9 reusable student UI components in `apps/web/src/components/student/`:
+    - `StudentSidebar`: responsive navigation across Command Deck, Worlds, Missions, Progress, and Avatar.
+    - `WorldCard`: unique gradient styling, mastery progress bar, and locked/unlocked states per world.
+    - `XPBar`: multi-tier progression visualizer with animated fill bar and level metadata.
+    - `StreakBadge`: learning retention tracker with motivational milestone messaging and fire animation.
+    - `MissionCard`: dual-mode daily and weekly challenge tracking with XP reward tags.
+    - `AchievementCard`: unlockable milestones with category tags and locked state obfuscation.
+    - `AvatarSelector`: level-gated explorer companion selection across 10 avatars.
+    - `ActivityFeed`: live chronological telemetry stream displaying problem-solving events.
+    - `StatsCard`: modular performance and vitals summary card with trend indicators.
+  - Implemented 6 high-fidelity student experience pages in `apps/web/src/app/student/`:
+    - `/student/dashboard`: Student Command Deck with personalized greeting, XP/streak vitals, 6 world cards, daily quests, and telemetry feed (prominently labeled as demonstration data).
+    - `/student/worlds`: All 6 educational worlds overview with multidisciplinary context.
+    - `/student/worlds/[slug]`: Dynamic world hub detailing all challenge modules and launch action for initial representative games (Pattern Detective, Experiment Predictor, Robot Maze, Body Mapper, Map Navigator, Tangram Quest).
+    - `/student/avatar`: Explorer companion customization with live preview and save capabilities.
+    - `/student/missions`: Mission center with daily and weekly campaign tabs.
+    - `/student/progress`: Student learning profile featuring disaggregated 8-dimension cognitive radar, engagement metrics, hint patterns, and explicit non-diagnostic disclosures.
+  - Implemented backend models, controllers, and routes in `apps/server/`:
+    - Mongoose `Achievement` model with compound unique index on `[studentId, achievementId]`.
+    - Mongoose `Mission` model with TTL-indexed expiration and progress tracking.
+    - `StudentController` with endpoints for profile, avatar update, dashboard, missions, and achievements.
+    - Express `studentRoutes` mounted under `/api/v1/student` protected by `authenticateJwt` and `requireRole('student')`.
+  - Extended `@bhan-mindmatrix/shared` types and constants with `IAvatar`, `IAchievement`, `IMission`, `LEVEL_DEFINITIONS`, `AVATAR_CATALOGUE`, `ACHIEVEMENT_DEFINITIONS`, `DAILY_MISSION_TEMPLATES`, and `WEEKLY_MISSION_TEMPLATES`.
+  - Added 20 automated tests in `tests/test_phase_6_student_experience.py` bringing full test suite to 61 passing tests (100% pass rate).
+- **Phase 7 Shared Game Engine & Six Interactive Educational Mini-Games:**
+  - Designed and built the reusable `GameEngine` runtime container (`apps/web/src/components/game/GameEngine.tsx`) decoupling presentation from game mechanics.
+  - Implemented real-time telemetry tracker measuring disaggregated timing metrics: initial response time, active interaction duration, idle periods (>10s window), and hint viewing duration.
+  - Implemented 3-level progressive hint drawer with viewing duration logging.
+  - Implemented frosted pause/resume overlay and session completion summary modal.
+  - Implemented all 6 initial interactive educational mini-games:
+    - *Pattern Detective* (Math Universe): Sequence nodes, missing item deductions, candidate value tiles.
+    - *Experiment Predictor* (Science Explorer): Scientific scenarios, hypothesis selection, and simulation results.
+    - *Robot Maze* (Code Galaxy): Algorithmic command queue (`MOVE_FORWARD`, `TURN_LEFT`, `TURN_RIGHT`), sequence execution, and obstacle avoidance.
+    - *Body Mapper* (Bio World): Multi-organ anatomical slotting across thoracic and abdominal cavities with organ function clues.
+    - *Map Navigator* (Discovery Planet): Cartographic waypoint navigation using compass bearings and coordinate geometry.
+    - *Tangram Quest* (Creative Studio): Geometric piece rotation (90° increments) and spatial silhouette composition.
+  - Implemented student play route (`apps/web/src/app/student/play/[slug]/page.tsx`) dynamically mounting games with session initialization, attempt telemetry submission, and completion handling.
+  - Implemented Mongoose `BehaviourEvent` model for append-only micro-interaction event streams.
+  - Updated `GameController` with `/api/v1/games/:gameSlug/questions`, `/session/:sessionId/events`, and `/session/:sessionId/complete`.
+  - Added calibrated question seed banks for all 6 games across Difficulty Tiers 1–5 in `@bhan-mindmatrix/shared`.
+  - Extended shared `BehavioralEventType` with 17 micro-interaction event types.
+  - Added 20 automated tests in `tests/test_phase_7_game_engine.py` bringing full test suite to 81 passing tests (100% pass rate).
+  - Completed Phase 7 Final Practical Verification with `tests/test_phase_7_game_simulation.py` (10 tests) verifying all 6 games, timing disaggregation, anti-replay XP idempotency, ADAPT-01/ADAPT-02 difficulty rules, and child data isolation, bringing total passing test suite to 91 tests (100% pass rate).
+- **Phase 8 Analytics Engine & Multi-Role Dashboards (Milestone 1 — Data Audit & Architecture):**
+  - Audited existing `Attempt`, `GameSession`, `BehaviourEvent`, `AdaptiveDecision`, `StudentProfile`, and `ConsentRecord` schemas.
+  - Authored `docs/ANALYTICS_ARCHITECTURE.md` establishing the 4-level analytics pipeline, API plan, and multi-role data requirements.
+  - Updated `docs/ANALYTICS_FORMULAS.md` (v2.0.0) covering all 5 decoupled categories: Performance ($A_{\text{first}}$, $A_{\text{final}}$, $S_{\text{indep}}$, $S_{\text{hint}}$), Engagement ($E_{\text{vol}}$, $R_{\text{vol}}$, $C_{\text{rate}}$), Interest Discovery ($I_{\text{subject}}$, $B_{\text{explore}}$), Improvement ($\Delta A_{\text{tier}}$, $\Delta \tilde{T}$, $R_{\Delta t}$, $\Theta_{\text{transfer}}$), and Cognitive Radar (8 formative dimensions).
+  - Authored `docs/ANALYTICS_DATA_DICTIONARY.md` cataloguing raw telemetry and derived analytical structures.
+  - Authored `docs/ANALYTICS_PRIVACY.md` detailing statutory compliance with DPDP Act 2023, COPPA, and GDPR-K, researcher de-identification protocols ($k \ge 5$, hourly timestamp fuzzing), and scoped guardian/teacher RBAC.
+- **Phase 8 Analytics Engine & Multi-Role Dashboards (Milestone 2 — Analytics Service & Verification):**
+  - Updated `docs/ANALYTICS_FORMULAS.md` (v2.1.0) with required corrections:
+    - Interest Discovery: Normalized enjoyment ratings $(r-1)/4$ on $[0, 1]$ scale; handled missing ratings without zero-interest penalty; safe zero handling on empty voluntary activity; documented as exploratory heuristic design choice.
+    - Cognitive Skill Profile: Strictly excluded response speed from cognitive scores; based dimensions on accuracy ($0.70$) and independent success ($0.30$); displayed response time separately; mapped dimensions to game/challenge evidence; enforced $M_q \ge 5$ distinct question threshold before generating scores.
+    - Response Time: Preserved all records; used IQR strictly to flag outliers; documented excluded invalid records with reasons.
+    - Sample Size: Tracked distinct questions ($M_q$), total attempts ($N_a$), sessions, and time window; treated labels as descriptive categories.
+    - Longitudinal Research: Replaced daily salt with study-specific pseudonyms (`studySubjectId`) using HMAC-SHA256 and study pepper in KMS.
+  - Updated `docs/ANALYTICS_PRIVACY.md` (v2.0.0):
+    - Removed false 72-hour statutory claim under DPDP Act 2023 Section 9; separated statutory rights from internal proposed engineering retention SLOs.
+    - Documented behavioral monitoring restrictions (Section 9(3)) and educational-institution exception caveats.
+    - Documented $k$-anonymity limitations and residual re-identification risks.
+    - Established synthetic data mandate for development and demonstration.
+    - Distinguished technical safeguards from formal legal compliance certification.
+  - Implemented `Attempt` schema enhancements: denormalized `subjectWorld`, `cognitiveSkill`, `gameSlug`, and analytical compound indexes.
+  - Implemented `GameSession` schema enhancements: optional `enjoymentRating` (1..5) and `ratingCollectedAt`.
+  - Updated `GameController`: `submitAttempt` automatically populates denormalized metadata; `completeSession` records child enjoyment ratings.
+  - Implemented `apps/server/src/services/analyticsService.ts` providing full decoupled calculations, IQR preservative timing summaries, and study pseudonymization.
+  - Created automated test suite `tests/test_phase_8_analytics_engine.py` (8 tests). Total passing tests: **99 / 99 passed (100%)**.
+- **Phase 8 Analytics Engine & Multi-Role Dashboards (Milestone 3 — Parent Dashboard Implementation):**
+  - Implemented full backend Parent API routes (`/api/v1/parent`) in `ParentController`:
+    - `GET /children`: Returns all verified children linked to authenticated guardian.
+    - `GET /child/:studentId/overview`: Progress summary, games completed, recent 10 sessions, unlocked milestones.
+    - `GET /child/:studentId/analytics`: Decoupled performance, engagement, interest discovery, longitudinal improvement, formative cognitive radar, and timing summary with IQR outlier flags.
+    - `GET /child/:studentId/activity`: Daily active minutes over 14 days, time-of-day distribution, average session duration, and neutral healthy usage guidance.
+    - `GET /child/:studentId/controls`: Account transparency, DPDP Act 2023 / COPPA consent status, and guardian settings.
+    - `POST /child/:studentId/controls`: Updates screen-time reminder goals and voluntary feedback toggles.
+  - Enforced strict server-side authorization with `authenticateJwt`, `requireRole('parent')`, and `requireParentOfChild`.
+  - Built responsive Next.js frontend Parent Dashboard in `apps/web/src/app/parent/` and `apps/web/src/components/parent/`:
+    - `ParentNavbar.tsx`: Brand identity, tagline, responsive desktop/mobile tab navigation, child switcher, logout.
+    - `ChildSelector.tsx`: Multiple linked children switcher with avatar, grade, level, and consent badges.
+    - `ParentOverviewSection.tsx`: Child profile card, 4 KPI boxes, recent activities timeline, recent milestones.
+    - `LearningProgressSection.tsx`: Accuracy cards, pedagogical explanations, 7 formative cognitive skill bars ($M_q \ge 5$ threshold), separated problem-solving pacing card (speed strictly excluded from cognitive ability), statutory non-diagnostic disclosure.
+    - `ExplorationInterestsSection.tsx`: Exploration breadth ($B_{\text{explore}}$), voluntary play ratio, 6 subject worlds cards with voluntary play/replay counts, sentiment ratings ($(r-1)/4$), and explicit time != interest disclaimer.
+    - `HealthyUsageSection.tsx`: 14-day daily active minutes distribution bar chart, time-of-day distribution, session length, and neutral informational guidance.
+    - `GuardianControlsSection.tsx`: Linked account transparency, consent record status, DPDP Act/COPPA statutory notice, session focus reminder dropdown (30m, 45m, 60m), voluntary feedback toggle, weekly digest toggle, data summary export, and account pause.
+  - Generated 5 high-fidelity visual screenshot PNGs in brain artifact directory.
+  - Created automated test suite `tests/test_phase_8_parent_dashboard.py` (10 tests). Total passing tests: **109 / 109 passed (100%)**.
+- **Phase 8 Analytics Engine & Multi-Role Dashboards (Milestone 4 — Teacher Dashboard Implementation):**
+  - Implemented teacher authorization middleware `requireStudentInClass` in `apps/server/src/middleware/auth.ts`, ensuring teacher can only inspect students enrolled in their assigned classroom; blocks unauthorized access with 403 Forbidden and writes to `AuditLog`.
+  - Implemented comprehensive `TeacherController` in `apps/server/src/controllers/teacherController.ts` supporting 9 endpoints:
+    - `GET /classes`: Returns assigned classroom sections.
+    - `GET /class/:classId/overview`: Class learning summary, distinct challenge count ($M_q$), active student counts, recent classroom activity.
+    - `GET /class/:classId/analytics`: Class-wide first-attempt accuracy, final mastery accuracy, independent success, scaffolded success, subject distribution, 4-week progression.
+    - `GET /class/:classId/skills`: 8 formative cognitive skill dimensions with $M_q \ge 5$ threshold gating and separated problem-solving pacing telemetry.
+    - `GET /class/:classId/students`: Roster of verified enrolled learners with individual mastery trends.
+    - `GET /class/:classId/student/:studentId/progress`: Detailed student educational progress summary guarded by both class and student enrollment checks.
+    - `GET /class/:classId/alerts`: Constructive pedagogical support alerts with non-deficit framing and empirical justifications.
+    - `GET /class/:classId/exploration`: Multi-curricular exploration breadth ($B_{\text{explore}}$), voluntary game choices, voluntary replays, and "time != interest" disclaimer.
+    - `GET /class/:classId/report`: Printable and exportable class educational progress summary.
+  - Mounted all 9 endpoints on `apps/server/src/routes/teacherRoutes.ts`.
+  - Built modular Next.js frontend components in `apps/web/src/components/teacher/`:
+    - `TeacherNavbar.tsx`: Portal navigation bar with active tab tracking and role branding.
+    - `ClassSelector.tsx`: Multi-classroom switcher dropdown with grade and student counts.
+    - `TeacherOverviewSection.tsx`: Command center banner, KPI cards, recent activity stream, classroom milestones.
+    - `ClassAnalyticsSection.tsx`: Empirical metrics, sample size indicators ($M_q$, $A$, $N$), accuracy vs independence cards, subject world breakdown.
+    - `ClassSkillsSection.tsx`: 8 formative cognitive dimensions, $M_q \ge 5$ threshold status badges, separated pacing telemetry card, non-diagnostic disclosures.
+    - `StudentRosterSection.tsx`: Enrolled student table, search filter, and interactive student progress detail drawer.
+    - `LearningSupportAlertsSection.tsx`: Pedagogical support cards, non-deficit instructional opportunities, empirical evidence justifications, educator commitment notice.
+    - `ClassExplorationSection.tsx`: Subject world exploration breakdown, exploration breadth ($B_{\text{explore}}$), voluntary participation, time != interest principle.
+    - `ClassReportSection.tsx`: Formative progress documentation canvas, print and export PDF/CSV actions.
+    - `apps/web/src/app/teacher/layout.tsx`: Auth guard for `teacher` role and portal frame.
+    - `apps/web/src/app/teacher/page.tsx`: Redirect to dashboard.
+    - `apps/web/src/app/teacher/dashboard/page.tsx`: State coordinator with calibrated synthetic demonstration fallbacks.
+  - Generated 5 high-resolution UI screenshots saved to artifact directory: `teacher_dashboard_overview.png`, `teacher_dashboard_analytics.png`, `teacher_dashboard_skills.png`, `teacher_dashboard_students.png`, `teacher_dashboard_alerts.png`.
+  - Created automated test suite `tests/test_phase_8_teacher_dashboard.py` (12 tests) verifying all validation criteria.
+  - Total automated test count increased to **121 / 121 passing tests (100%)**.
+- **Phase 8 Analytics Engine & Multi-Role Dashboards (Milestone 5 — Researcher Analytics Workspace Implementation):**
+  - Implemented researcher authorization middleware `requireResearcherOfStudy` in `apps/server/src/middleware/auth.ts`, ensuring researchers can only query approved study protocols assigned to their accounts; blocks unauthorized access with 403 Forbidden and writes to `AuditLog`.
+  - Implemented comprehensive `ResearcherController` in `apps/server/src/controllers/researcherController.ts` supporting 9 endpoints:
+    - `GET /studies`: Retrieves authorized research study protocols.
+    - `GET /study/:studyId/overview`: High-level study overview, participant counts ($N$), sample size transparency, and privacy policy notices.
+    - `GET /study/:studyId/cohort/analytics`: Aggregate cohort performance (first-attempt accuracy, final mastery, independent success, scaffolded rate, average attempts per challenge, timing IQR).
+    - `GET /study/:studyId/cohort/skills`: 8 formative cognitive research dimensions with $M_q \ge 5$ threshold gating and separated problem-solving pacing telemetry.
+    - `GET /study/:studyId/cohort/exploration`: Multi-curricular exploration breadth ($B_{\text{explore}}$), voluntary play sessions, voluntary replays, and "time != interest" disclaimer.
+    - `GET /study/:studyId/cohort/longitudinal`: Study-specific pseudonymous subject tracking (`AnalyticsService.generateStudySubjectId`), baseline -> midline -> endline learning trajectories, and cohort retention rates.
+    - `GET /study/:studyId/reports`: Aggregated cohort reports list.
+    - `POST /study/:studyId/reports/export`: Controlled dataset exports (CSV/JSON) with automatic small-cohort blocking ($k < 5$) to prevent re-identification through differencing, and full audit logging.
+    - `GET /study/:studyId/audit`: Immutable researcher query and export audit trail.
+  - Mounted all endpoints on `apps/server/src/routes/researcherRoutes.ts`.
+  - Built modular Next.js frontend components in `apps/web/src/components/researcher/`:
+    - `ResearcherNavbar.tsx`: Portal navigation bar with active tab tracking, study pill, and role branding.
+    - `StudySelector.tsx`: Multi-study protocol switcher dropdown with IRB protocol number and subject counts.
+    - `ResearcherOverviewSection.tsx`: Command banner, sample size KPIs, privacy governance notice, recent generated reports.
+    - `CohortAnalyticsSection.tsx`: Empirical cohort accuracy, sample size box ($N$, $S$, $A$, $M_q$), engagement trajectories, separated pacing telemetry, and observation limitations notice.
+    - `CognitiveResearchSection.tsx`: 8 formative cognitive research dimensions, $M_q \ge 5$ threshold status badges, separated problem-solving pacing telemetry, and non-diagnostic disclosures.
+    - `SubjectExplorationSection.tsx`: Multi-world exploration breakdown across 6 subject worlds, exploration breadth ($B_{\text{explore}}$), voluntary participation, and "time != interest" principle.
+    - `LongitudinalResearchSection.tsx`: Pseudonymous subject trajectory table, multi-week baseline/midline/endline learning curves, retention rate KPIs.
+    - `ResearchReportsSection.tsx`: Report cards, controlled export modal, format selection, differencing & small-group safeguards.
+    - `StudyManagementSection.tsx`: IRB protocol compliance, HMAC key scoping, k-anonymity gating ($k \ge 5$), immutable access audit trail.
+    - `apps/web/src/app/researcher/layout.tsx`: Auth guard for `researcher` role and portal frame.
+    - `apps/web/src/app/researcher/page.tsx`: Redirect to workspace.
+    - `apps/web/src/app/researcher/workspace/page.tsx`: State coordinator with calibrated synthetic demonstration fallbacks.
+  - Generated 5 high-resolution UI screenshots saved to artifact directory: `researcher_workspace_overview.png`, `researcher_cohort_analytics.png`, `researcher_cognitive_research.png`, `researcher_longitudinal_tracking.png`, `researcher_privacy_controls.png`.
+  - Created automated test suite `tests/test_phase_8_researcher_workspace.py` (15 tests) verifying all validation criteria.
+  - Total automated test count increased to **136 / 136 passing tests (100%)** across 11 test suites.
+
+### Security & Compliance
+- Mandated immutable, append-only records for all student attempts.
+- Established COPPA child protection guidelines and guardian consent requirements.
+- Prohibited clinical diagnostic and deterministic career claims.

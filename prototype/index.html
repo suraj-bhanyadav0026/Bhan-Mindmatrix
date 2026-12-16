@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BHAN MINDMATRIX — Intelligent Cognitive Assessment Platform</title>
+  <link rel="icon" type="image/svg+xml" href="../design-system/brand/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Mandatory Demo Watermark Banner -->
+  <div class="demo-banner">
+    ⚠️ DEMONSTRATION PROTOTYPE — SYNTHETIC DATA ONLY — NOT A CLINICAL DIAGNOSTIC MEASURE
+  </div>
+
+  <!-- Interactive Navigation Bar -->
+  <header class="proto-nav">
+    <div class="brand-cluster" data-nav-target="landing">
+      <img src="../design-system/brand/logo.svg" alt="BHAN MINDMATRIX Logo">
+      <div>
+        <div class="brand-text-title">BHAN <span style="color: #0284c7;">MINDMATRIX</span></div>
+        <div class="brand-text-tagline">EXPLORE • THINK • DISCOVER • GROW</div>
+      </div>
+    </div>
+
+    <!-- Role / View Switcher -->
+    <nav class="role-switcher">
+      <button class="role-btn active" data-view="landing">🌐 Landing</button>
+      <button class="role-btn" data-view="student-dashboard">🚀 Student</button>
+      <button class="role-btn" data-view="game-arena">🎮 Play Game</button>
+      <button class="role-btn" data-view="student-profile">🧠 Radar</button>
+      <button class="role-btn" data-view="parent-dashboard">👨‍👩‍👧 Parent</button>
+      <button class="role-btn" data-view="teacher-dashboard">🍎 Teacher</button>
+      <button class="role-btn" data-view="researcher-dashboard">🔬 Researcher</button>
+      <button class="role-btn" data-view="admin-dashboard">⚙️ Admin</button>
+    </nav>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="view-container">
+
+    <!-- ======================================================================
+         VIEW 1: PUBLIC LANDING PAGE
+         ====================================================================== -->
+    <section id="view-landing" class="view-section active">
+      <div style="text-align: center; padding: 48px 16px 32px;">
+        <span style="background: #e0f2fe; color: #0284c7; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+          Empirical Game-Based Cognitive Assessment
+        </span>
+        <h1 style="font-size: 48px; font-weight: 900; color: #0f172a; margin: 18px 0 14px; line-height: 1.15;">
+          Explore. Think. Discover. Grow.
+        </h1>
+        <p style="font-size: 18px; color: #475569; max-width: 720px; margin: 0 auto 28px;">
+          BHAN MINDMATRIX is an intelligent, gamified cognitive learning, interest discovery, and adaptive assessment platform. Uncover cognitive strengths and authentic interests through meaningful interactive challenges.
+        </p>
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <button data-nav-target="student-dashboard" style="background: #0284c7; color: #ffffff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
+            🚀 Launch Student Adventure
+          </button>
+          <button data-nav-target="game-arena" style="background: #ffffff; color: #0f172a; border: 2px solid #cbd5e1; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;">
+            🎮 Play "Pattern Detective" Live
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Worlds Showcase Grid -->
+      <div style="margin-top: 48px;">
+        <h2 style="font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 20px; text-align: center;">
+          Six Educational Worlds. 30 Specialized Mini-Games.
+        </h2>
+        <div class="worlds-grid">
+          <div class="world-card math" data-nav-target="game-arena">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/math.svg" class="world-icon-wrap" alt="Math Universe">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #0284c7;">Math Universe</h3>
+                  <span class="world-games-pill">6 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Pattern Detective, Equation Solver, Number Builder, Shape Architect, Fraction Challenge, Quick Calculation.
+              </p>
+            </div>
+            <div style="color: #0284c7; font-weight: 700; font-size: 13px;">▶ Play Pattern Detective →</div>
+          </div>
+
+          <div class="world-card science">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/science.svg" class="world-icon-wrap" alt="Science Explorer">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #059669;">Science Explorer</h3>
+                  <span class="world-games-pill">5 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Experiment Predictor, Force &amp; Motion Lab, Circuit Builder, Science Sorter, What Happens Next?
+              </p>
+            </div>
+            <div style="color: #059669; font-weight: 700; font-size: 13px;">Explore Circuits &amp; Force →</div>
+          </div>
+
+          <div class="world-card code">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/code.svg" class="world-icon-wrap" alt="Code Galaxy">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #7c3aed;">Code Galaxy</h3>
+                  <span class="world-games-pill">5 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Sequence Master, Robot Maze, Bug Hunter, Algorithm Builder, Loop Lab.
+              </p>
+            </div>
+            <div style="color: #7c3aed; font-weight: 700; font-size: 13px;">Program Robot Maze →</div>
+          </div>
+
+          <div class="world-card bio">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/bio.svg" class="world-icon-wrap" alt="Bio World">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #65a30d;">Bio World</h3>
+                  <span class="world-games-pill">5 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Body Mapper, Animal Match, Food Chain Builder, Life Cycle Quest, Living Things Sorter.
+              </p>
+            </div>
+            <div style="color: #65a30d; font-weight: 700; font-size: 13px;">Assemble Food Chains →</div>
+          </div>
+
+          <div class="world-card discovery">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/discovery.svg" class="world-icon-wrap" alt="Discovery Planet">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #d97706;">Discovery Planet</h3>
+                  <span class="world-games-pill">5 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Map Navigator, Landmark Explorer, Direction Detective, Eco Guardian, Treasure Coordinates.
+              </p>
+            </div>
+            <div style="color: #d97706; font-weight: 700; font-size: 13px;">Navigate Coordinates →</div>
+          </div>
+
+          <div class="world-card creative">
+            <div>
+              <div class="world-card-header">
+                <img src="../design-system/worlds/creative.svg" class="world-icon-wrap" alt="Creative Studio">
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800; color: #db2777;">Creative Studio</h3>
+                  <span class="world-games-pill">4 Mini-Games</span>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: #64748b; margin-bottom: 14px;">
+                Tangram Quest, Pattern Artist, Block Designer, Symmetry Studio.
+              </p>
+            </div>
+            <div style="color: #db2777; font-weight: 700; font-size: 13px;">Solve Tangram Polygons →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Dimension Separation Explainer -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px; margin: 48px 0; box-shadow: var(--shadow-sm);">
+        <h3 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 12px; text-align: center;">
+          Four-Dimensional Cognitive Architecture
+        </h3>
+        <p style="text-align: center; color: #64748b; max-width: 680px; margin: 0 auto 28px;">
+          BHAN MINDMATRIX maintains strict independence between interest, performance, improvement, and engagement.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px;">
+            <div style="font-weight: 800; color: #166534; font-size: 16px; margin-bottom: 6px;">(A) Interest</div>
+            <div style="font-size: 13px; color: #334155;">What the student voluntarily chooses, explores, and enjoys over time.</div>
+          </div>
+          <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px;">
+            <div style="font-weight: 800; color: #075985; font-size: 16px; margin-bottom: 6px;">(B) Performance</div>
+            <div style="font-size: 13px; color: #334155;">Accuracy, attempt count, and independent problem-solving success.</div>
+          </div>
+          <div style="background: #fdf4ff; border: 1px solid #f5d0fe; border-radius: 12px; padding: 20px;">
+            <div style="font-weight: 800; color: #86198f; font-size: 16px; margin-bottom: 6px;">(C) Improvement</div>
+            <div style="font-size: 13px; color: #334155;">Longitudinal growth slopes across equivalent tasks and retest intervals.</div>
+          </div>
+          <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 20px;">
+            <div style="font-weight: 800; color: #92400e; font-size: 16px; margin-bottom: 6px;">(D) Engagement</div>
+            <div style="font-size: 13px; color: #334155;">Session consistency, exploration breadth, and mission completion.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: STUDENT COMMAND DECK (Bright, Playful & Welcoming)
+         ====================================================================== -->
+    <section id="view-student-dashboard" class="view-section">
+      <div class="student-hero-banner">
+        <div class="student-hero-content">
+          <div class="student-badge-pill">
+            🌟 EXPLORER BHAN • GRADE 8 • LEVEL 7
+          </div>
+          <h2 style="font-size: 32px; font-weight: 900; margin-bottom: 8px;">
+            Welcome to the Command Deck!
+          </h2>
+          <p style="font-size: 15px; opacity: 0.95; margin-bottom: 16px;">
+            You have unlocked 24 cognitive achievements and maintained a 5-day streak!
+          </p>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+              <span>XP Progress: 2,450 / 3,000 XP</span>
+              <span>🔥 5-Day Streak!</span>
+            </div>
+            <div class="xp-progress-bar-container">
+              <div class="xp-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+        <div>
+          <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 14px; color: #0f172a;">
+            Explore Educational Worlds
+          </h3>
+          <div class="worlds-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+            <div class="world-card math" id="btn-launch-game">
+              <div class="world-card-header">
+                <img src="../design-system/worlds/math.svg" class="world-icon-wrap" alt="Math">
+                <div>
+                  <h4 style="font-size: 17px; font-weight: 800; color: #0284c7;">Math Universe</h4>
+                  <span class="world-games-pill">Ready to Play</span>
+                </div>
+              </div>
+              <p style="font-size: 13px; color: #64748b;">Active: Pattern Detective (Tier 3)</p>
+              <button style="margin-top: 10px; background: #0284c7; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                Play Now ▶
+              </button>
+            </div>
+
+            <div class="world-card code" data-nav-target="game-arena">
+              <div class="world-card-header">
+                <img src="../design-system/worlds/code.svg" class="world-icon-wrap" alt="Code">
+                <div>
+                  <h4 style="font-size: 17px; font-weight: 800; color: #7c3aed;">Code Galaxy</h4>
+                  <span class="world-games-pill">5 Games</span>
+                </div>
+              </div>
+              <p style="font-size: 13px; color: #64748b;">Active: Robot Maze (Tier 4)</p>
+              <button style="margin-top: 10px; background: #7c3aed; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                Explore ▶
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm);">
+            <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">
+              🎯 Today's Daily Missions
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+              <div style="display: flex; align-items: center; gap: 10px; background: #f0fdf4; padding: 10px 14px; border-radius: 10px; border-left: 4px solid #10b981;">
+                <span>✅</span>
+                <div>
+                  <div style="font-weight: 700; color: #065f46;">Solve 3 Multiplications</div>
+                  <div style="font-size: 12px; color: #64748b;">+50 XP Earned</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 10px 14px; border-radius: 10px; border-left: 4px solid #0284c7;">
+                <span>⏳</span>
+                <div>
+                  <div style="font-weight: 700; color: #0f172a;">Complete Pattern Detective</div>
+                  <div style="font-size: 12px; color: #64748b;">+75 XP Pending</div>
+                </div>
+              </div>
+            </div>
+            <button data-nav-target="student-profile" style="width: 100%; margin-top: 16px; background: #f1f5f9; color: #0f172a; border: none; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer;">
+              View Cognitive Radar Profile →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: PLAYABLE GAME ARENA (Pattern Detective)
+         ====================================================================== -->
+    <section id="view-game-arena" class="view-section">
+      <div class="arena-card">
+        <!-- HUD Header -->
+        <div class="arena-hud">
+          <div>
+            <span style="background: #0284c7; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;">
+              MATH UNIVERSE • TIER 3
+            </span>
+            <span style="font-size: 18px; font-weight: 800; margin-left: 10px;">Pattern Detective</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div id="game-timer-display" style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: #38bdf8;">
+              ⏱️ 00:00
+            </div>
+            <button id="btn-request-hint" style="background: #f59e0b; color: #ffffff; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+              💡 Request Hint
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Board -->
+        <div class="arena-board">
+          <p style="font-size: 15px; color: #475569; font-weight: 600;">
+            Deduce the missing number in this synaptic multiplication sequence:
+          </p>
+
+          <div class="puzzle-sequence">
+            <div class="puzzle-node">3</div>
+            <span style="font-size: 24px; color: #94a3b8;">→</span>
+            <div class="puzzle-node">9</div>
+            <span style="font-size: 24px; color: #94a3b8;">→</span>
+            <div class="puzzle-node">27</div>
+            <span style="font-size: 24px; color: #94a3b8;">→</span>
+            <div class="puzzle-node active-slot" id="puzzle-slot-target">?</div>
+            <span style="font-size: 24px; color: #94a3b8;">→</span>
+            <div class="puzzle-node">243</div>
+          </div>
+
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 8px;">
+            Select the matching value from the tray below:
+          </p>
+
+          <div class="tile-tray" id="choice-tiles-tray">
+            <!-- Tiles rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Real-Time Immutable Attempt Telemetry Table -->
+        <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px;">
+          <h4 style="font-size: 13px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 8px;">
+            Live Behavioral Telemetry Stream (Immutable Attempt Log)
+          </h4>
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+            <thead>
+              <tr style="background: #f1f5f9; text-align: left; color: #475569;">
+                <th style="padding: 6px 10px;">Attempt #</th>
+                <th style="padding: 6px 10px;">Submitted Value</th>
+                <th style="padding: 6px 10px;">Correctness</th>
+                <th style="padding: 6px 10px;">Active Solving</th>
+                <th style="padding: 6px 10px;">Idle Time</th>
+                <th style="padding: 6px 10px;">Hint Time</th>
+                <th style="padding: 6px 10px;">Total Duration</th>
+                <th style="padding: 6px 10px;">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="telemetry-attempts-tbody">
+              <tr>
+                <td colspan="8" style="padding: 12px; text-align: center; color: #94a3b8;">
+                  No attempts recorded yet. Click a choice tile to submit a hypothesis.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: STUDENT COGNITIVE PROFILE & RADAR
+         ====================================================================== -->
+    <section id="view-student-profile" class="view-section">
+      <div class="saas-card">
+        <div class="saas-card-header">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #0f172a;">
+              Cognitive Skill Fingerprint (Radar Visualization)
+            </h2>
+            <p style="font-size: 13px; color: #64748b;">
+              Demonstration data synthesized across 45 completed game sessions.
+            </p>
+          </div>
+          <span style="background: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;">
+            Non-Diagnostic Profile
+          </span>
+        </div>
+
+        <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center;">
+          <canvas id="cognitiveRadarCanvas" width="460" height="420" style="max-width: 100%;"></canvas>
+          <div style="flex: 1; min-width: 280px;">
+            <h4 style="font-size: 16px; font-weight: 800; margin-bottom: 12px;">Demonstrated Skill Breakdown</h4>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                  <span>Algorithmic Logic</span><span>95%</span>
+                </div>
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                  <div style="background: #7c3aed; width: 95%; height: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                  <span>Logical Deduction</span><span>91%</span>
+                </div>
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                  <div style="background: #0284c7; width: 91%; height: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                  <span>Pattern Recognition</span><span>88%</span>
+                </div>
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                  <div style="background: #10b981; width: 88%; height: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                  <span>Spatial Rotation</span><span>74%</span>
+                </div>
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                  <div style="background: #f59e0b; width: 74%; height: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: PARENT PROGRESS DASHBOARD (Sophisticated SaaS)
+         ====================================================================== -->
+    <section id="view-parent-dashboard" class="view-section">
+      <div class="saas-card">
+        <div class="saas-card-header">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #0f172a;">Parent Progress Console</h2>
+            <p style="font-size: 13px; color: #64748b;">Student: Explorer Bhan • Grade 8 • Weekly Update</p>
+          </div>
+          <button onclick="window.print()" style="background: #0284c7; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+            🖨️ Download / Print Report
+          </button>
+        </div>
+
+        <div class="metric-pill-grid">
+          <div class="metric-box">
+            <div class="val">88%</div>
+            <div class="label">First-Attempt Accuracy</div>
+          </div>
+          <div class="metric-box">
+            <div class="val">6.1s</div>
+            <div class="label">Median Response Time</div>
+          </div>
+          <div class="metric-box">
+            <div class="val">94%</div>
+            <div class="label">Independent Success</div>
+          </div>
+          <div class="metric-box">
+            <div class="val">0.3</div>
+            <div class="label">Avg Hints Per Question</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px;">
+            <h4 style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">
+              Dimension A: Subject Interest (Voluntary Time)
+            </h4>
+            <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+              <div>Code Galaxy: 42% of voluntary playtime</div>
+              <div>Math Universe: 28% of voluntary playtime</div>
+              <div>Science Explorer: 15% of voluntary playtime</div>
+              <div>Discovery Planet: 15% of voluntary playtime</div>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px;">
+            <h4 style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">
+              Dimension C: Longitudinal Skill Retention (7-Day Re-Test)
+            </h4>
+            <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+              <div>Initial Mastery Accuracy: 90%</div>
+              <div>Day 3 Retention Re-test: 86%</div>
+              <div>Day 7 Retention Re-test: 88%</div>
+              <div style="color: #10b981; font-weight: 700;">✓ High Concept Retention Stability (+0.2% variance)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: TEACHER CLASSROOM DASHBOARD
+         ====================================================================== -->
+    <section id="view-teacher-dashboard" class="view-section">
+      <div class="saas-card">
+        <div class="saas-card-header">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #0f172a;">Classroom Mastery Console</h2>
+            <p style="font-size: 13px; color: #64748b;">Class: Section 8-A (28 Students Enrolled)</p>
+          </div>
+          <span style="background: #f0fdf4; color: #166534; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;">
+            Class Average: 81.4%
+          </span>
+        </div>
+
+        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">Topic Mastery Heatmap</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;">
+          <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px; border-radius: 10px; text-align: center;">
+            <div style="font-weight: 800; color: #065f46;">92%</div>
+            <div style="font-size: 12px; color: #047857;">Number Sequences</div>
+          </div>
+          <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px; border-radius: 10px; text-align: center;">
+            <div style="font-weight: 800; color: #065f46;">88%</div>
+            <div style="font-size: 12px; color: #047857;">Robot Maze Logic</div>
+          </div>
+          <div style="background: #fefce8; border: 1px solid #fef08a; padding: 14px; border-radius: 10px; text-align: center;">
+            <div style="font-weight: 800; color: #854d0e;">74%</div>
+            <div style="font-size: 12px; color: #a16207;">Circuit Faults</div>
+          </div>
+          <div style="background: #fff1f2; border: 1px solid #fecdd3; padding: 14px; border-radius: 10px; text-align: center;">
+            <div style="font-weight: 800; color: #9f1239;">58%</div>
+            <div style="font-size: 12px; color: #be123c;">Food Web Trophic Chains</div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 10px;">Diagnostic Misconception Alert</h4>
+        <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 10px; padding: 14px; font-size: 13px; color: #9f1239;">
+          ⚠️ 14 students confused left-to-right calculation precedence in Equation Solver. Recommended action: Deploy targeted micro-scaffolding mission.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 7: RESEARCHER ANALYTICS HUB (Scientific High-Density Dark Mode)
+         ====================================================================== -->
+    <section id="view-researcher-dashboard" class="view-section">
+      <div class="research-deck">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 14px; margin-bottom: 20px;">
+          <div>
+            <div class="deck-title">RESEARCH BEHAVIORAL TELEMETRY LAB</div>
+            <div style="font-size: 12px; color: #94a3b8; font-family: var(--font-mono);">
+              COHORT: TRIAL_FALL_2026 • N = 14,820 ATTEMPT RECORDS
+            </div>
+          </div>
+          <button id="btn-export-csv" style="background: #38bdf8; color: #080c16; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-family: var(--font-mono); font-size: 13px; cursor: pointer;">
+            📥 EXPORT SCIENTIFIC CSV
+          </button>
+        </div>
+
+        <!-- Latency Curve -->
+        <h4 style="font-size: 14px; color: #e2e8f0; font-family: var(--font-mono); margin-bottom: 8px;">
+          Response Time Distribution Curve ($T_{\text{initial}}$ with IQR Outlier Bounds)
+        </h4>
+        <div class="research-chart-canvas">
+          <canvas id="latencyChartCanvas" width="700" height="240" style="width: 100%;"></canvas>
+        </div>
+
+        <!-- Transition Matrix -->
+        <h4 style="font-size: 14px; color: #e2e8f0; font-family: var(--font-mono); margin-top: 24px; margin-bottom: 8px;">
+          Adaptive Difficulty Transition Matrix
+        </h4>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Prior Tier \ Target Tier</th>
+              <th>Tier 1</th>
+              <th>Tier 2</th>
+              <th>Tier 3</th>
+              <th>Tier 4</th>
+              <th>Tier 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tier 1</td>
+              <td class="matrix-cell-high">412</td>
+              <td class="matrix-cell-med">85</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Tier 2</td>
+              <td class="matrix-cell-med">24</td>
+              <td class="matrix-cell-high">890</td>
+              <td class="matrix-cell-med">120</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Tier 3</td>
+              <td>0</td>
+              <td class="matrix-cell-med">45</td>
+              <td class="matrix-cell-high">640</td>
+              <td class="matrix-cell-med">98</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 8: ADMIN CONSOLE
+         ====================================================================== -->
+    <section id="view-admin-dashboard" class="view-section">
+      <div class="saas-card">
+        <div class="saas-card-header">
+          <h2 style="font-size: 22px; font-weight: 800; color: #0f172a;">Administrator Control Console</h2>
+          <span style="background: #f1f5f9; color: #475569; padding: 4px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;">
+            System Version: 1.0.0-PROTOTYPE
+          </span>
+        </div>
+
+        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">User Directory &amp; RBAC</h4>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-align: left;">
+              <th style="padding: 10px;">User</th>
+              <th style="padding: 10px;">Role</th>
+              <th style="padding: 10px;">Guardian Consent</th>
+              <th style="padding: 10px;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px; font-weight: 700;">bhan.student@univ.edu</td>
+              <td style="padding: 10px;"><span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">STUDENT</span></td>
+              <td style="padding: 10px; color: #166534; font-weight: 600;">✓ Verified Digital COPPA</td>
+              <td style="padding: 10px; color: #166534;">Active</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px; font-weight: 700;">parent.bhan@univ.edu</td>
+              <td style="padding: 10px;"><span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">PARENT</span></td>
+              <td style="padding: 10px; color: #64748b;">N/A</td>
+              <td style="padding: 10px; color: #166534;">Active</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px; font-weight: 700;">dr.sharma@research.edu</td>
+              <td style="padding: 10px;"><span style="background: #f3e8ff; color: #6b21a8; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">RESEARCHER</span></td>
+              <td style="padding: 10px; color: #64748b;">IRB Protocol Validated</td>
+              <td style="padding: 10px; color: #166534;">Active</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hint Modal Dialog -->
+  <div class="proto-modal-overlay" id="modal-hint">
+    <div class="proto-modal-content">
+      <span style="background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;" id="hint-level-badge">
+        Hint Level 1 of 3
+      </span>
+      <h3 style="font-size: 20px; font-weight: 800; margin: 12px 0 8px; color: #0f172a;">Cognitive Scaffold Hint</h3>
+      <p id="hint-content-text" style="font-size: 15px; color: #475569; margin-bottom: 20px; line-height: 1.6;">
+        Observe the growth rate between each step. Is it addition or multiplication?
+      </p>
+      <button id="btn-close-hint" style="background: #0284c7; color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%;">
+        Return to Puzzle
+      </button>
+    </div>
+  </div>
+
+  <!-- Immediate Feedback & Reward Modal Dialog -->
+  <div class="proto-modal-overlay" id="modal-feedback">
+    <div class="proto-modal-content" style="text-align: center;">
+      <div style="font-size: 48px; margin-bottom: 8px;">🎉</div>
+      <h3 id="feedback-title" style="font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 6px;">Hypothesis Proven!</h3>
+      <p id="feedback-desc" style="font-size: 14px; color: #475569; margin-bottom: 16px;">
+        Outstanding reasoning!
+      </p>
+      
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+        <div id="feedback-xp-gain" style="font-size: 20px; font-weight: 900; color: #166534;">+75 XP Awarded!</div>
+        <div id="feedback-attempt-stat" style="font-size: 12px; color: #15803d; font-weight: 600;">Solved in Attempt #1</div>
+      </div>
+
+      <div id="feedback-adaptive-note" style="font-size: 11px; color: #64748b; font-family: var(--font-mono); margin-bottom: 20px; text-align: left; background: #f8fafc; padding: 10px; border-radius: 8px;">
+        Adaptive Decision: First-Attempt Accuracy = 100%. Difficulty maintained at Tier 3.
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-play-again" style="flex: 1; background: #0284c7; color: #ffffff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;">
+          Play Next Puzzle
+        </button>
+        <button data-nav-target="student-profile" onclick="document.getElementById('modal-feedback').classList.remove('active')" style="flex: 1; background: #f1f5f9; color: #0f172a; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;">
+          View Radar Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
