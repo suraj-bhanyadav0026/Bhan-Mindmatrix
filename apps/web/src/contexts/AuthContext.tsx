@@ -11,9 +11,24 @@ import React, {
 } from 'react';
 import { useRouter } from 'next/navigation';
 import type { IUser, IStudentProfile } from '@bhan-mindmatrix/shared';
-import { api } from '@/lib/api';
+import {
+  api,
+  getAccessToken,
+  setAccessToken,
+  getRefreshToken,
+  setAuthTokens,
+  clearAuthTokens,
+  setOnSessionExpiredHandler,
+} from '@/lib/api';
 
 // ═══ Types ═══
+
+export interface AuthSessionPayload {
+  accessToken?: string;
+  refreshToken?: string;
+  user: IUser;
+  profile?: IStudentProfile | null;
+}
 
 export interface AuthContextType {
   user: IUser | null;
@@ -21,6 +36,7 @@ export interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
+  applyAuthSession: (session: AuthSessionPayload) => void;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -33,16 +49,8 @@ export interface AuthProviderProps {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// In-memory JWT storage (not localStorage, for security)
-let accessToken: string | null = null;
-
-export function getAccessToken(): string | null {
-  return accessToken;
-}
-
-export function setAccessToken(token: string | null): void {
-  accessToken = token;
-}
+// Re-export in-memory token helpers for callers importing from AuthContext
+export { getAccessToken, setAccessToken };
 
 // ═══ Provider ═══
 
@@ -66,20 +74,40 @@ export function AuthProvider({ children }: AuthProviderProps) {
       } else {
         setUser(null);
         setProfile(null);
-        setAccessToken(null);
+        clearAuthTokens();
       }
     } catch {
       setUser(null);
       setProfile(null);
-      setAccessToken(null);
+      clearAuthTokens();
     } finally {
       setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    setOnSessionExpiredHandler(() => {
+      setUser(null);
+      setProfile(null);
+    });
+    return () => {
+      setOnSessionExpiredHandler(null);
+    };
+  }, []);
+
+  useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+
+  const applyAuthSession = useCallback((session: AuthSessionPayload) => {
+    setAuthTokens({
+      accessToken: session.accessToken ?? null,
+      refreshToken: session.refreshToken ?? null,
+    });
+    setUser(session.user);
+    setProfile(session.profile ?? null);
+    setIsLoading(false);
+  }, []);
 
   // Login
   const login = useCallback(
@@ -94,7 +122,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
         }>('/auth/login', { email, password });
 
         if (response.success && response.data) {
-          setAccessToken(response.data.accessToken);
+          setAuthTokens({
+            accessToken: response.data.accessToken,
+            refreshToken: response.data.refreshToken ?? null,
+          });
           setUser(response.data.user);
           setProfile(response.data.profile ?? null);
 
@@ -134,7 +165,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         } else if (response.error?.code === 'ACCOUNT_SUSPENDED') {
           setUser(null);
           setProfile(null);
-          setAccessToken(null);
+          clearAuthTokens();
           router.push('/suspended');
           return;
         } else {
@@ -143,7 +174,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       } catch (error) {
         setUser(null);
         setProfile(null);
-        setAccessToken(null);
+        clearAuthTokens();
         throw error;
       } finally {
         setIsLoading(false);
@@ -154,14 +185,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Logout
   const logout = useCallback(async () => {
+    const refreshTokenToRevoke = getRefreshToken();
+    clearAuthTokens();
+    setUser(null);
+    setProfile(null);
     try {
-      await api.post('/auth/logout', {});
+      await api.post(
+        '/auth/logout',
+        refreshTokenToRevoke ? { refreshToken: refreshTokenToRevoke } : {},
+      );
     } catch {
       // Best-effort logout
     } finally {
+      clearAuthTokens();
       setUser(null);
       setProfile(null);
-      setAccessToken(null);
       router.push('/login');
     }
   }, [router]);
@@ -186,10 +224,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
       isLoading,
       isAuthenticated,
       login,
+      applyAuthSession,
       logout,
       refreshProfile,
     }),
-    [user, profile, isLoading, isAuthenticated, login, logout, refreshProfile],
+    [user, profile, isLoading, isAuthenticated, login, applyAuthSession, logout, refreshProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

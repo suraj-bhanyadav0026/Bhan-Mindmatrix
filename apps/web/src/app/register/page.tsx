@@ -2,13 +2,17 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { api } from '@/lib/api';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const { applyAuthSession } = useAuth();
   const [role, setRole] = useState<'student' | 'parent' | 'teacher' | 'researcher'>('student');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,11 +45,27 @@ export default function RegisterPage() {
 
     if (res.success) {
       if (res.data?.consentRequired || res.data?.user?.status === 'pending_consent') {
-        window.location.href = '/pending-consent';
+        if (res.data?.user) {
+          applyAuthSession({
+            accessToken: res.data.accessToken,
+            refreshToken: res.data.refreshToken,
+            user: res.data.user,
+            profile: res.data.profile ?? null
+          });
+        }
+        router.push('/pending-consent');
       } else if (role === 'student') {
-        window.location.href = '/onboarding';
+        if (res.data?.user) {
+          applyAuthSession({
+            accessToken: res.data.accessToken,
+            refreshToken: res.data.refreshToken,
+            user: res.data.user,
+            profile: res.data.profile ?? null
+          });
+        }
+        router.push('/onboarding');
       } else {
-        window.location.href = '/login';
+        router.push('/login');
       }
     } else {
       setError(res.error?.message || 'Registration failed.');
